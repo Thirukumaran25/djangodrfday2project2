@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        <h1 class="text-2xl font-bold mb-4">{% if form.instance.pk %}Edit Book{% else %}Add New Book{% endif %}</h1>
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium text-gray-700">Title</label>
+                {{ form.title }}
+                {% for error in form.title.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div>
+                <label for="{{ form.author.id_for_label }}" class="block text-sm font-medium text-gray-700">Author</label>
+                {{ form.author }}
+                {% for error in form.author.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div>
+                <label for="{{ form.published_year.id_for_label }}" class="block text-sm font-medium text-gray-700">Published Year</label>
+                {{ form.published_year }}
+                {% for error in form.published_year.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <button type="submit" class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Save</button>
+            <a href="{% url 'book_list' %}" class="ml-2 text-gray-500 hover:underline">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

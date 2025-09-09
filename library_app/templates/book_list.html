@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        <h1 class="text-3xl font-bold mb-6">Books 📚</h1>
+        <form method="GET" class="mb-6">
+            <input type="text" name="author" placeholder="Filter by author name..." class="border p-2 rounded w-full">
+            <button type="submit" class="mt-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Filter</button>
+        </form>
+        <a href="{% url 'book_create' %}" class="bg-green-500 text-white p-2 rounded hover:bg-green-600">Add New Book</a>
+        <a href="{% url 'author_list' %}" class="ml-4 bg-purple-500 text-white p-2 rounded hover:bg-purple-600">View Authors</a>
+        <ul class="mt-6">
+            {% for book in books %}
+                <li class="border-b py-4">
+                    <h2 class="text-xl font-semibold">{{ book.title }}</h2>
+                    <p class="text-gray-600">by {{ book.author.name }}</p>
+                    <p class="text-gray-600">Published: {{ book.published_year }}</p>
+                    <p class="text-sm text-gray-500">Book Age: {{ book.book_age }} years old</p>
+                    <a href="{% url 'book_detail' book.pk %}" class="text-blue-500 hover:underline">View</a>
+                    <a href="{% url 'book_update' book.pk %}" class="ml-2 text-yellow-500 hover:underline">Edit</a>
+                    <a href="{% url 'book_delete' book.pk %}" class="ml-2 text-red-500 hover:underline">Delete</a>
+                </li>
+            {% empty %}
+                <p class="text-gray-500">No books found.</p>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

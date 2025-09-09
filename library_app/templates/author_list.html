@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        <h1 class="text-3xl font-bold mb-6">Authors 🖋️</h1>
+        <a href="{% url 'author_create' %}" class="bg-green-500 text-white p-2 rounded hover:bg-green-600">Add New Author</a>
+        <a href="{% url 'book_list' %}" class="ml-4 text-blue-500 hover:underline">Back to Books</a>
+        <ul class="mt-6 space-y-4">
+            {% for author in authors %}
+                <li class="border-b pb-4">
+                    <h2 class="text-xl font-semibold">{{ author.name }}</h2>
+                    <p class="text-gray-600">{{ author.bio|default:"No bio provided." }}</p>
+                </li>
+            {% empty %}
+                <p class="text-gray-500">No authors found.</p>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
